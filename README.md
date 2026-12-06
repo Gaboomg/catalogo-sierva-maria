@@ -7,11 +7,9 @@ Es **solo el frontend**: HTML, CSS y JavaScript puros, sin instalaciones, sin co
 ## Cómo clonarlo
 
 ```bash
-git clone https://github.com/TU-USUARIO/catalogo-sierva-maria.git
+git clone https://github.com/Gaboomg/catalogo-sierva-maria.git
 cd catalogo-sierva-maria
 ```
-
-> Cambia `TU-USUARIO` por la cuenta de GitHub donde vive el repositorio.
 
 ## Cómo abrirlo
 
