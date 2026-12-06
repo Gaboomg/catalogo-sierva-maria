@@ -1,0 +1,23 @@
+# Archivos que crea el sistema operativo
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+._*
+
+# Configuración personal del editor (cada quien usa la suya)
+.vscode/
+.idea/
+*.code-workspace
+
+# Temporales y respaldos
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+~$*
+
+# Variables de entorno o llaves: nunca se suben
+.env
+.env.*

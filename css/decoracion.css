@@ -1,0 +1,115 @@
+/* ════════════════════════════════════════════════════════════════
+   decoracion.css · Trazos dorados, carteles de curaduría y adornos de las orillas
+   Regla: la decoración NUNCA tapa texto, piezas ni botones.
+     → va en las orillas, con pointer-events: none y por debajo del contenido.
+   Los trazos (.trazo) son SVG originales que inserta js/trazos.js y se dibujan línea por línea.
+   ════════════════════════════════════════════════════════════════ */
+.hero__tiburon,
+.nosotros__luna,
+.nosotros__gato { pointer-events: none; user-select: none; }
+
+/* ───────── Tiburón pequeño (si existe assets/deco/tiburon.png): nada despacio en la esquina del hero ───────── */
+.hero__tiburon {
+  position: absolute;
+  z-index: 1;
+  left: clamp(120px, 17vw, 250px);
+  bottom: clamp(110px, 16vh, 170px);
+  width: clamp(54px, 6vw, 80px);
+  height: auto;
+  opacity: 0.9;
+  animation: nada 14s ease-in-out infinite;
+}
+@keyframes nada {
+  0%, 100% { transform: translate(0, 0) rotate(-2deg); }
+  50% { transform: translate(26px, -6px) rotate(2deg); }
+}
+
+/* ───────── Trazos que se dibujan: cada <path> tiene pathLength=1 y su índice --i (js/trazos.js) ───────── */
+.trazo { position: absolute; overflow: visible; pointer-events: none; color: var(--dorado); }
+.trazo path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke; /* la línea mide lo mismo aunque el SVG se estire */
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+/* una línea después de otra: retraso propio del dibujo + 220 ms por línea */
+.trazo.dibujar path { animation: trazar 1300ms var(--curva-trazo) calc(var(--retraso, 0ms) + var(--i) * 220ms) forwards; }
+@keyframes trazar { to { stroke-dashoffset: 0; } }
+.con-entrada:not(.entrada-terminada) .hero .trazo path { animation-play-state: paused; } /* esperan a que termine la entrada */
+html.movimiento-reducido .trazo path { animation: none; stroke-dashoffset: 0; }
+
+/* Panel vertical (05) detrás de cada título de sección */
+.trazo--panel { inset: 0; width: 100%; height: 100%; }
+/* Floritura bajo los títulos (rizo largo + rombos) */
+.trazo--floritura { position: relative; display: block; width: min(360px, 78%); height: auto; margin: 10px auto 0; }
+.hero .trazo--floritura { width: min(440px, 80%); margin-top: 6px; }
+/* Esquinas de nudo celta (02) del hero: una sola forma, reflejada a cada esquina */
+.trazo--celta { width: clamp(70px, 11vw, 150px); height: auto; z-index: 1; }
+.trazo--celta.ti { top: calc(var(--alto-encabezado) + 14px); left: 14px; }
+.trazo--celta.td { top: calc(var(--alto-encabezado) + 14px); right: 14px; transform: scaleX(-1); }
+.trazo--celta.bi { bottom: 14px; left: 14px; transform: scaleY(-1); }
+.trazo--celta.bd { bottom: 14px; right: 14px; transform: scale(-1, -1); }
+/* Divisor (01) entre secciones */
+.divisor { position: relative; width: min(520px, 76%); aspect-ratio: 10 / 1; margin: 6px auto; }
+.trazo--divisor { inset: 0; width: 100%; height: 100%; }
+/* Esquinas de línea fina (03) en los carteles */
+.trazo--fina { width: 46px; height: 92px; bottom: 16px; }
+.trazo--fina.izq { left: 16px; transform: scaleY(-1); }
+.trazo--fina.der { right: 16px; transform: scale(-1, -1); }
+/* Arco (04) alrededor de los testimonios */
+.trazo--arco { inset: 0; width: 100%; height: 100%; }
+/* Flores SOLO en el pie: lirios de trazo fino */
+.trazo--lirio { top: 22px; width: clamp(80px, 12vw, 150px); height: auto; opacity: 0.8; }
+.trazo--lirio.izq { left: clamp(6px, 3vw, 40px); }
+.trazo--lirio.der { right: clamp(6px, 3vw, 40px); transform: scaleX(-1); }
+
+/* ───────── Curaduría: carteles en arco ───────── */
+.cartel {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 70px clamp(28px, 4vw, 54px) 46px;
+  background: var(--vidrio);
+  border: 1px solid var(--vidrio-borde);
+  border-radius: var(--arco-tarjeta);
+  box-shadow: var(--sombra-suave);
+  -webkit-backdrop-filter: var(--vidrio-filtro);
+  backdrop-filter: var(--vidrio-filtro);
+}
+.cartel .titulo { font-size: clamp(42px, 4.6vw, 56px); margin: 2px 0 6px; }
+.cartel__etiqueta { font-size: var(--texto-2xs); font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--verde); margin: 0; }
+.cartel__fecha { font-size: var(--texto-sm); letter-spacing: 0.14em; color: var(--acento); }
+.cartel p:not(.cartel__etiqueta):not(.cartel__fecha) { color: var(--texto-suave); }
+
+/* ───────── Nosotros: luna con gato y gato, en las orillas ───────── */
+.seccion--nosotros { overflow: hidden; }
+.nosotros__luna {
+  position: absolute;
+  right: clamp(-30px, 1vw, 30px);
+  top: 70px;
+  width: clamp(90px, 12vw, 160px);
+  height: auto;
+  opacity: 0.9;
+}
+.nosotros__gato {
+  position: absolute;
+  right: clamp(8px, 4vw, 60px);
+  bottom: 0;
+  width: clamp(70px, 8vw, 110px);
+  height: auto;
+}
+
+/* ═══════════ Responsive: menos adorno en pantallas chicas ═══════════ */
+@media (max-width: 960px) {
+  .nosotros__luna { opacity: 0.35; }
+}
+@media (max-width: 520px) {
+  .hero__tiburon { left: 64px; bottom: 40px; }
+  .nosotros__luna { display: none; }
+  .nosotros__gato { width: 60px; }
+  .trazo--lirio { opacity: 0.5; }
+}

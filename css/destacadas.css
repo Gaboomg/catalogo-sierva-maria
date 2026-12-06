@@ -1,0 +1,171 @@
+/* ════════════════════════════════════════════════════════════════
+   destacadas.css · Piezas destacadas en movimiento (js/desfile.js y js/destacadas.js)
+   · Mini tarjetas en arco que comparten el desfile, el túnel y el prisma.
+   · Desfile ("Motion Poster"): banda continua bajo el hero.
+   · Túnel ("Tunnel Fold"): pasillo 3D, solo escritorio.
+   · Prisma ("Prism Edge"): flujo vertical tras un cristal curvo, solo celular.
+   La posición de cada tarjeta del túnel y del prisma la calcula JS en cada cuadro.
+   ════════════════════════════════════════════════════════════════ */
+
+/* ───────── Mini tarjeta en arco (vidrio) ───────── */
+.mini {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 10px 16px;
+  background: var(--vidrio);
+  border: 1px solid var(--vidrio-borde);
+  border-radius: var(--arco-mini);
+  box-shadow: var(--sombra-suave);
+  -webkit-backdrop-filter: var(--vidrio-filtro);
+  backdrop-filter: var(--vidrio-filtro);
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: box-shadow var(--hover), border-color var(--hover);
+}
+.mini:hover { box-shadow: var(--sombra); border-color: var(--dorado); }
+.mini:focus-visible { outline: var(--foco); outline-offset: 3px; }
+.mini [data-foto] {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 50% 50% 14px 14px / 100px 100px 14px 14px;
+  overflow: hidden;
+  background: var(--panel-hundido);
+}
+.mini [data-foto] > .foto,
+.mini [data-foto] > .sin-foto { transition: transform 700ms var(--curva-suave); }
+.mini:hover [data-foto] > * { transform: scale(1.04); }
+.mini .sin-foto { padding: 30px 12px 16px; }
+.mini .sin-foto img { height: 46%; }
+.mini .sin-foto span { display: none; } /* en las mini tarjetas el nombre va debajo de la foto, no repetido */
+.mini .precio { font-size: 15px; }
+
+/* ───────── Desfile ("Motion Poster") ───────── */
+.desfile { padding: 18px 0 4px; }
+.desfile__titulo {
+  text-align: center;
+  margin: 0 0 16px;
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--dorado-oscuro);
+}
+.desfile__ventana {
+  overflow: hidden;
+  padding: 6px 0 18px;
+  /* fundido en los bordes */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+/* --duracion la calcula js/desfile.js para que la velocidad sea la misma en cualquier pantalla */
+.desfile__pista { display: flex; width: max-content; animation: desfile var(--duracion, 40s) linear infinite; }
+.desfile__ventana:hover .desfile__pista,
+.desfile__ventana:focus-within .desfile__pista { animation-play-state: paused; }
+@keyframes desfile { to { transform: translateX(-50%); } }
+.desfile__item { flex: none; width: 180px; margin-right: 28px; } /* margen fijo (no gap): las dos mitades miden igual */
+.desfile__item__nombre {
+  font-family: var(--fuente-titulos);
+  font-size: 30px;
+  line-height: 1;
+  color: var(--texto);
+  min-height: 2em; /* dos renglones reservados: todas las tarjetas del desfile miden lo mismo */
+  display: grid;
+  place-items: center;
+}
+html.movimiento-reducido .desfile__ventana { overflow-x: auto; } /* quieto: se recorre a mano */
+
+/* ───────── Túnel (escritorio) ───────── */
+.tunel {
+  position: relative;
+  /* a todo el ancho de la pantalla, como un pasillo */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  height: 600px;
+  perspective: 900px;
+  perspective-origin: 50% 50%;
+  overflow: hidden;
+  background: radial-gradient(ellipse 45% 55% at 50% 50%, var(--panel) 0%, var(--fondo) 50%, var(--panel-hundido) 100%);
+  /* fundido arriba y abajo para que el túnel se funda con la página */
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
+}
+/* anillos dorados que sugieren la profundidad del túnel */
+.tunel::before,
+.tunel::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  border: 1px solid rgb(var(--dorado-rgb) / 0.35);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.tunel::before { width: 46%; height: 88%; }
+.tunel::after { width: 22%; height: 50%; border-color: rgb(var(--dorado-rgb) / 0.22); }
+.tunel__escena { position: absolute; inset: 0; transform-style: preserve-3d; }
+.tunel__tarjeta {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 220px;
+  will-change: transform, filter, opacity;
+}
+.tunel__tarjeta__nombre,
+.prisma__tarjeta__nombre { font-family: var(--fuente-titulos); line-height: 1; color: var(--texto); }
+.tunel__tarjeta__nombre { font-size: 34px; }
+.prisma__tarjeta__nombre { font-size: 32px; }
+
+/* ───────── Prisma (celular) ───────── */
+.prisma { display: none; }
+.prisma__ventana {
+  position: relative;
+  height: 540px;
+  overflow: hidden;
+  border-radius: 44px;
+  background: radial-gradient(ellipse 70% 55% at 50% 50%, var(--panel), var(--panel-hundido));
+}
+.prisma__pista { position: absolute; inset: 0; }
+.prisma__tarjeta { position: absolute; left: 50%; top: 50%; width: min(210px, 58vw); will-change: transform, filter, opacity; }
+/* cápsulas: tarjeta y foto en forma de píldora vertical */
+.prisma__tarjeta.mini { border-radius: 999px; padding: 10px 10px 26px; }
+.prisma__tarjeta.mini [data-foto] { border-radius: 999px; aspect-ratio: 3 / 4; }
+.prisma__niebla { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 150; pointer-events: none; }
+/* bordes de cristal curvo: difuminan lo que pasa por debajo y dejan una línea espectral */
+.prisma__cristal {
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  height: 120px;
+  z-index: 160;
+  pointer-events: none;
+  backdrop-filter: blur(6px) saturate(1.15);
+}
+.prisma__cristal--sup {
+  top: -46px;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  background: linear-gradient(180deg, rgb(var(--panel-rgb) / 0.92), rgb(var(--panel-rgb) / 0.2));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 0 rgb(var(--espectro-rosa-rgb) / 0.22), 0 4px 0 rgb(var(--mostaza-rgb) / 0.16), 0 6px 0 rgb(var(--espectro-azul-rgb) / 0.16);
+}
+.prisma__cristal--inf {
+  bottom: -46px;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: linear-gradient(0deg, rgb(var(--panel-rgb) / 0.92), rgb(var(--panel-rgb) / 0.2));
+  border-top: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 -2px 0 rgb(var(--espectro-azul-rgb) / 0.16), 0 -4px 0 rgb(var(--mostaza-rgb) / 0.16), 0 -6px 0 rgb(var(--espectro-rosa-rgb) / 0.22);
+}
+
+.destacadas__nota { text-align: center; margin: 18px 0 0; font-size: var(--texto-2xs); letter-spacing: 0.22em; text-transform: uppercase; color: var(--texto-suave); }
+
+/* En celular el túnel 3D no cabe: se cambia por el prisma (mismo corte que js/destacadas.js) */
+@media (max-width: 760px) {
+  .tunel { display: none; }
+  .prisma { display: block; }
+}

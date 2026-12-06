@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#C9A227" stroke-width="2" stroke-linecap="round">
+  <!-- v5 · voluta original en trazo fino que se dibuja línea por línea (piezas sin foto) -->
+  <style>path{stroke-dasharray:1;stroke-dashoffset:1;animation:t 1.3s cubic-bezier(.45,.05,.3,1) forwards}path:nth-child(2){animation-delay:.25s}path:nth-child(3){animation-delay:.5s}path:nth-child(4){animation-delay:.75s}@keyframes t{to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){path{animation:none;stroke-dashoffset:0}}</style>
+  <path pathLength="1" d="M100 186 C100 140 100 100 100 60"/>
+  <path pathLength="1" d="M100 120 C70 116 46 96 46 70 C46 46 66 32 84 38 C100 44 98 66 82 66 C72 66 70 54 78 52"/>
+  <path pathLength="1" d="M100 120 C130 116 154 96 154 70 C154 46 134 32 116 38 C100 44 102 66 118 66 C128 66 130 54 122 52"/>
+  <path pathLength="1" d="M100 14 L110 26 L100 38 L90 26 Z"/>
+</svg>

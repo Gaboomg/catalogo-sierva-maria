@@ -1,0 +1,296 @@
+/* ════════════════════════════════════════════════════════════════
+   layout.css · Estructura de la página: encabezado, hero, secciones y pie
+   Las secciones son cajas de vidrio sobre el fondo en movimiento (tema.css).
+   Filtros, tarjetas y detalle tienen su propio archivo.
+   ════════════════════════════════════════════════════════════════ */
+
+/* ───────── 1 · Encabezado fijo ───────── */
+.encabezado {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--alto-encabezado);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 var(--margen-lateral);
+  /* translúcido: deja ver el fondo en movimiento al bajar */
+  background: color-mix(in srgb, var(--fondo) 72%, transparent);
+  backdrop-filter: blur(8px);
+  transition: box-shadow var(--transicion);
+}
+/* js/navegacion.js agrega .encabezado--sombra al bajar */
+.encabezado--sombra { box-shadow: 0 6px 24px rgb(var(--sombra-rgb) / 0.1); }
+
+.marca { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.marca__logo { width: 46px; height: auto; }
+.marca__nombre { font-family: var(--fuente-titulos); font-size: 32px; color: var(--acento); line-height: 1; padding-top: 2px; }
+
+.menu { display: flex; align-items: center; gap: clamp(14px, 2vw, 30px); }
+.menu a:not(.boton) {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--verde-oscuro);
+  padding: 6px 2px;
+  border-bottom: 1.5px solid transparent;
+  transition: color var(--transicion), border-color var(--transicion);
+}
+.menu a:not(.boton):hover { color: var(--acento); border-color: var(--dorado); }
+.menu .boton { min-height: 40px; padding: 8px 20px; }
+
+/* Botón hamburguesa (solo celular) */
+.menu-boton {
+  display: none;
+  width: 46px;
+  height: 46px;
+  border: 1.5px solid var(--verde);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.menu-boton span { width: 20px; height: 1.5px; border-radius: 2px; background: var(--verde); transition: transform var(--transicion), opacity var(--transicion); }
+.menu-boton[aria-expanded='true'] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.menu-boton[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+.menu-boton[aria-expanded='true'] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ───────── 2 · Hero ───────── */
+.hero {
+  position: relative;
+  /* ni muy alto ni muy bajo: título, frase y botones a la vista sin hacer scroll */
+  min-height: clamp(560px, 90svh, 860px);
+  display: grid;
+  place-items: center;
+  padding: calc(var(--alto-encabezado) + 24px) 24px 56px;
+  overflow: hidden; /* las esquinas celtas no deben sacar scroll horizontal */
+}
+.hero__contenido {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 860px; /* el título cabe en una línea en escritorio */
+}
+.hero__monograma { width: clamp(110px, 12vw, 150px); height: auto; margin: 0 auto 4px; }
+.hero__titulo { font-size: clamp(64px, 9vw, 120px); letter-spacing: 0.01em; }
+.hero__frase {
+  margin: 18px auto 34px;
+  max-width: 460px;
+  font-size: clamp(var(--texto-md), 1.6vw, 17px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--verde-oscuro);
+}
+.hero__botones { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+
+/* ───────── Secciones ───────── */
+.seccion {
+  position: relative;
+  width: calc(100% - 2 * clamp(8px, 2vw, 24px));
+  max-width: var(--ancho-max);
+  margin: 28px auto;
+  padding: clamp(64px, 9vw, 110px) var(--margen-lateral);
+  border: 1px solid var(--vidrio-borde);
+  border-radius: 48px;
+  background: var(--vidrio);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  backdrop-filter: blur(16px) saturate(1.15);
+}
+/* Cabeza de sección: el panel dorado (js/trazos.js) la enmarca; título gótico arriba y subtítulo en Cinzel */
+.seccion__cabeza {
+  position: relative;
+  max-width: 620px;
+  margin: 0 auto clamp(32px, 5vw, 56px);
+  padding: clamp(64px, 8vw, 92px) clamp(28px, 5vw, 56px) 34px;
+  text-align: center;
+}
+.seccion__cabeza > :not(.trazo) { position: relative; } /* el texto queda encima del panel */
+.seccion__titulo {
+  margin: 0 auto;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(54px, 7vw, 86px);
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+  color: var(--acento);
+}
+.seccion__subtitulo {
+  margin-top: 10px;
+  font-family: var(--fuente-datos);
+  font-size: clamp(var(--texto-md), 1.6vw, 17px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--verde-oscuro);
+}
+.seccion__intro { max-width: 620px; margin: 14px auto 0; color: var(--texto-suave); }
+
+/* Sección verde (el 30 % de la paleta): ocupa todo el ancho y deja ver un poco el fondo */
+.seccion--verde {
+  max-width: none;
+  background: rgb(var(--verde-rgb) / 0.84);
+  color: var(--fondo);
+}
+.seccion--verde .titulo,
+.seccion--verde .seccion__titulo { color: var(--texto-claro); }
+.seccion--verde .seccion__subtitulo { color: var(--dorado); }
+
+/* Pasos de "Cómo funciona" */
+.pasos {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: var(--ancho-max);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+}
+.paso { text-align: center; padding: 0 12px; }
+.paso__numero {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 104px;
+  margin: 0 auto 18px;
+  border: 1.5px solid var(--dorado);
+  border-radius: 50%; /* óvalo */
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--dorado);
+}
+.paso .titulo { font-size: 44px; margin-bottom: 10px; }
+.paso p { color: rgb(var(--texto-claro-rgb) / 0.88); max-width: 300px; margin: 0 auto; }
+
+/* Curaduría */
+.carteles { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(24px, 4vw, 48px); max-width: 980px; margin: 0 auto; }
+
+/* Nosotros */
+.nosotros__texto { max-width: 640px; margin: 0 auto; text-align: center; font-size: 16.5px; }
+.destacado { font-size: 20px; color: var(--verde-oscuro); letter-spacing: 0.08em; }
+/* Citas largas en Cinzel itálica: la gótica es solo para títulos */
+.cita {
+  margin: 34px auto 0;
+  font-family: var(--fuente-datos);
+  font-size: clamp(19px, 2.2vw, 25px);
+  font-style: italic;
+  line-height: 1.55;
+  letter-spacing: 0.03em;
+  color: var(--acento);
+}
+.cita cite {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--fuente-datos);
+  font-style: normal;
+  font-size: var(--texto-xs);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.valores {
+  list-style: none;
+  padding: 0;
+  margin: 48px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 34px;
+  max-width: 760px;
+}
+.valores li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--texto-md);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--verde-oscuro);
+}
+/* rombo dorado antes de cada valor */
+.valores li::before { content: ''; width: 8px; height: 8px; background: var(--dorado); transform: rotate(45deg); }
+
+/* ───────── 7 · Pie (verde) ───────── */
+.pie {
+  position: relative;
+  overflow: hidden;
+  background: var(--verde-oscuro);
+  color: var(--fondo);
+  padding: 72px var(--margen-lateral) 36px;
+  border-radius: 60px 60px 0 0 / 40px 40px 0 0;
+  text-align: center;
+}
+.pie__marca img { width: 70px; height: auto; margin: 0 auto; }
+.pie__marca .titulo { font-size: 64px; color: var(--fondo); margin-top: 6px; }
+.pie__lema { font-size: var(--texto-xs); letter-spacing: 0.26em; text-transform: uppercase; color: var(--dorado); margin-top: 4px; }
+.pie__datos {
+  list-style: none;
+  margin: 34px auto 30px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px 48px;
+  max-width: 980px;
+}
+.pie__datos li { display: flex; flex-direction: column; gap: 2px; font-size: 15px; }
+.pie__datos li > span:first-child { font-size: var(--texto-2xs); letter-spacing: 0.24em; text-transform: uppercase; color: var(--dorado); }
+.pie__datos a { text-decoration: none; border-bottom: 1px solid rgb(var(--dorado-rgb) / 0.5); }
+.pie__datos a:hover { color: var(--acento-suave); }
+.pie__movimiento {
+  margin: 0 auto 14px;
+  padding: 6px 16px;
+  border: 1px solid rgb(var(--texto-claro-rgb) / 0.3);
+  border-radius: var(--radio-pildora);
+  background: transparent;
+  color: rgb(var(--texto-claro-rgb) / 0.7);
+  font-family: var(--fuente-datos);
+  font-size: var(--texto-2xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--hover), border-color var(--hover);
+}
+.pie__movimiento:hover { color: var(--fondo); border-color: var(--dorado); }
+.pie__movimiento:focus-visible { outline: var(--foco); outline-offset: 3px; }
+.pie__creditos { font-size: var(--texto-xs); letter-spacing: 0.12em; color: rgb(var(--texto-claro-rgb) / 0.7); display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0; }
+.pie__nexo { display: inline-flex; color: rgb(var(--texto-claro-rgb) / 0.55); }
+.pie__nexo svg { width: 18px; height: 21px; }
+
+/* ═══════════ Responsive ═══════════ */
+@media (max-width: 960px) {
+  .menu-boton { display: flex; }
+  /* El menú se esconde y aparece como panel al tocar la hamburguesa */
+  .menu {
+    position: fixed;
+    top: var(--alto-encabezado);
+    left: 12px;
+    right: 12px;
+    flex-direction: column;
+    gap: 6px;
+    padding: 22px 20px 26px;
+    background: var(--panel);
+    border-radius: 0 0 36px 36px;
+    box-shadow: var(--sombra);
+    transform: translateY(-12px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transicion), transform var(--transicion), visibility var(--transicion);
+  }
+  .menu--abierto { opacity: 1; visibility: visible; transform: none; }
+  .menu a:not(.boton) { padding: 10px; font-size: var(--texto-md); }
+  .menu .boton { margin-top: 8px; width: 100%; }
+  .pasos, .carteles { grid-template-columns: 1fr; }
+  .hero { padding-left: 24px; padding-right: 24px; }
+}
+@media (max-width: 520px) {
+  .hero { padding-left: 20px; padding-right: 20px; }
+  .hero__frase { letter-spacing: 0.08em; }
+  .hero__botones .boton { width: 100%; padding-left: 12px; padding-right: 12px; }
+}

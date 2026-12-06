@@ -1,0 +1,119 @@
+/* ════════════════════════════════════════════════════════════════
+   base.css · Reinicio, tipografía general, botones y elementos comunes
+   Lo que comparten todas las secciones; nada específico de un componente.
+   ════════════════════════════════════════════════════════════════ */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--alto-encabezado) + 16px); }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente-datos);
+  font-size: 16px;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+p { margin: 0 0 1em; }
+h1, h2, h3 { margin: 0; font-weight: 400; }
+
+/* Títulos en gótica: solo en tamaños grandes, nunca en textos chicos */
+.titulo {
+  font-family: var(--fuente-titulos);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: var(--acento);
+}
+
+/* Precio fijo: siempre visible, en carmín */
+.precio {
+  font-family: var(--fuente-datos);
+  font-weight: 700;
+  color: var(--acento);
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+/* Enlace "saltar al contenido" (accesibilidad) */
+.saltar {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: var(--radio-pildora);
+  background: var(--verde);
+  color: var(--fondo);
+}
+.saltar:focus { top: 12px; }
+
+/* ───── Botones: siempre en forma de píldora ───── */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 26px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radio-pildora);
+  font-family: var(--fuente-datos);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--hover), color var(--hover), border-color var(--hover), transform var(--hover), box-shadow var(--hover);
+}
+/* hover: cambio de color, sombra y un leve crecimiento (0.38 s, suave) */
+.boton:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 10px 22px rgb(var(--sombra-rgb) / 0.18); }
+.boton:focus-visible { outline: var(--foco); outline-offset: 3px; }
+
+.boton--acento { background: var(--acento); color: var(--panel); }
+.boton--acento:hover { background: var(--acento-oscuro); }
+
+.boton--contorno { border-color: var(--verde); color: var(--verde); background: transparent; }
+.boton--contorno:hover { background: var(--verde); color: var(--fondo); }
+
+.boton--whatsapp { background: var(--verde); color: var(--panel); }
+.boton--whatsapp:hover { background: var(--verde-oscuro); }
+
+.boton--texto { background: none; color: var(--texto-suave); padding: 10px 14px; min-height: 40px; }
+.boton--texto:hover { color: var(--acento); transform: none; box-shadow: none; }
+
+.boton[aria-disabled='true'],
+.boton:disabled {
+  background: var(--panel-hundido);
+  color: var(--texto-suave);
+  border-color: transparent;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Los campos heredan la tipografía de la página (el navegador les pone otra) */
+input {
+  font: inherit;
+  font-size: var(--texto-md);
+  color: var(--texto);
+}
+
+/* Movimiento reducido: solo si la persona lo eligió con el botón del pie (html.movimiento-reducido).
+   No se usa @media (prefers-reduced-motion): con las animaciones de Windows apagadas, la página quedaba quieta. */
+html.movimiento-reducido { scroll-behavior: auto; }
+html.movimiento-reducido *,
+html.movimiento-reducido *::before,
+html.movimiento-reducido *::after { animation: none !important; transition: none !important; }
+
+/* Contenedor de símbolos SVG reutilizables (<use href="#orca">): no ocupa lugar en la página */
+.simbolos { position: absolute; }

@@ -1,0 +1,75 @@
+/* ════════════════════════════════════════════════════════════════
+   testimonios.css · "Testimonial Switcher" (js/testimonios.js)
+   La cita se desvanece de una autora a otra dentro de un arco dorado (js/trazos.js);
+   el avatar activo se ensancha en píldora con el nombre y un anillo marca el tiempo.
+   ════════════════════════════════════════════════════════════════ */
+.testimonios__caja {
+  position: relative;
+  max-width: 760px;
+  min-height: 230px;
+  margin: 0 auto;
+  padding: clamp(70px, 9vw, 96px) clamp(24px, 5vw, 60px) 40px; /* aire para el arco dorado */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  transition: opacity 420ms ease, filter 420ms ease, transform 420ms ease;
+}
+.testimonios__caja--cambiando { opacity: 0; filter: blur(4px); transform: translateY(8px); }
+/* cita larga en Cinzel itálica: la gótica es solo para títulos */
+.testimonios__cita {
+  margin: 0;
+  font-family: var(--fuente-datos);
+  font-size: clamp(19px, 2.2vw, 25px);
+  font-style: italic;
+  line-height: 1.55;
+  letter-spacing: 0.03em;
+  color: var(--acento);
+}
+.testimonios__autora { margin-top: 14px; display: flex; flex-direction: column; gap: 2px; }
+.testimonios__nombre { font-size: var(--texto-sm); font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--verde-oscuro); }
+.testimonios__detalle { font-size: var(--texto-xs); letter-spacing: 0.16em; color: var(--texto-suave); }
+
+/* ───────── Riel de avatares ───────── */
+.testimonios__riel { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 34px; }
+.avatar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  max-width: 64px;
+  height: 64px;
+  padding: 2px;
+  overflow: hidden;
+  border: 1px solid var(--vidrio-borde);
+  border-radius: var(--radio-pildora);
+  background: var(--vidrio);
+  -webkit-backdrop-filter: var(--vidrio-filtro);
+  backdrop-filter: var(--vidrio-filtro);
+  font: inherit;
+  color: var(--verde-oscuro);
+  cursor: pointer;
+  transition: max-width 620ms var(--curva-suave), gap 620ms var(--curva-suave), padding 620ms var(--curva-suave), background-color var(--hover), box-shadow var(--hover);
+}
+.avatar:hover { box-shadow: var(--sombra-suave); }
+.avatar:focus-visible { outline: var(--foco); outline-offset: 3px; }
+.avatar--activo { max-width: 320px; gap: 12px; padding-right: 22px; box-shadow: var(--sombra-suave); }
+.avatar__cara { position: relative; flex: none; width: 58px; height: 58px; display: grid; place-items: center; }
+.avatar__cara img,
+.avatar__iniciales { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
+.avatar__iniciales { display: grid; place-items: center; background: var(--verde); color: var(--fondo); font-size: var(--texto-md); font-weight: 600; letter-spacing: 0.06em; }
+/* anillo de reproducción: js/testimonios.js mueve stroke-dashoffset según el tiempo */
+.avatar__anillo { position: absolute; inset: 0; width: 58px; height: 58px; transform: rotate(-90deg); }
+.avatar__anillo circle { fill: none; stroke: rgb(var(--dorado-rgb) / 0.28); stroke-width: 2; }
+.avatar__anillo .avatar__progreso { stroke: var(--acento); stroke-width: 2.4; stroke-linecap: round; }
+.avatar:not(.avatar--activo) .avatar__progreso { opacity: 0; }
+.avatar__nombre { white-space: nowrap; font-size: var(--texto-xs); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0; transition: opacity 400ms ease 150ms; }
+.avatar--activo .avatar__nombre { opacity: 1; }
+
+@media (max-width: 520px) {
+  .testimonios__riel { gap: 8px; }
+  .avatar { max-width: 54px; height: 54px; }
+  .avatar--activo { max-width: 230px; gap: 8px; padding-right: 16px; }
+  .avatar__cara, .avatar__anillo { width: 48px; height: 48px; }
+  .avatar__cara img, .avatar__iniciales { width: 38px; height: 38px; }
+  .avatar__nombre { font-size: 11px; letter-spacing: 0.1em; }
+}

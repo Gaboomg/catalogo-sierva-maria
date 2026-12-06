@@ -1,0 +1,362 @@
+<!doctype html>
+<!--
+  ════════════════════════════════════════════════════════════════
+  Sierva María · Catálogo en línea (SOLO FRONTEND)
+  Bazar boutique vintage · Celaya, Gto.
+  ────────────────────────────────────────────────────────────────
+  · Aquí solo va la estructura. Estilos en css/, comportamiento en js/ (ver README.md).
+  · Las piezas, el contacto y los testimonios salen de js/datos.js: el equipo edita SOLO ese archivo.
+  · Busca "BACKEND:" en js/catalogo.js para ver dónde se conecta la API.
+  · Se abre con doble clic: scripts clásicos (sin módulos) y nada de fetch a archivos locales.
+  ════════════════════════════════════════════════════════════════
+-->
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sierva María · Catálogo vintage en Celaya</title>
+  <meta name="description" content="Bazar boutique vintage en Celaya. Tesoros encontrados con nuevas historias por contar. Precios fijos, piezas únicas y pedidos por WhatsApp." />
+  <link rel="icon" href="assets/marca/sm-monograma.png" />
+
+  <!-- Antes de pintar: tema guardado, "Reducir movimiento" y si se muestra la entrada (evita parpadeos) -->
+  <script src="js/utilidades.js"></script>
+  <script src="js/arranque.js"></script>
+
+  <!-- Tipografías (Google Fonts): Pirata One = gótica elegante SOLO para títulos · Cinzel = datos, precios y etiquetas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Pirata+One&display=swap" rel="stylesheet" />
+
+  <!-- Estilos: primero las variables, luego lo general y al final cada componente; tema.css gana al último -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/decoracion.css" />
+  <link rel="stylesheet" href="css/filtros.css" />
+  <link rel="stylesheet" href="css/tarjetas.css" />
+  <link rel="stylesheet" href="css/dialogo.css" />
+  <link rel="stylesheet" href="css/destacadas.css" />
+  <link rel="stylesheet" href="css/testimonios.css" />
+  <link rel="stylesheet" href="css/efectos.css" />
+  <link rel="stylesheet" href="css/entrada.css" />
+  <link rel="stylesheet" href="css/tema.css" />
+</head>
+<body>
+  <!-- ═══════════ PANTALLA DE ENTRADA (2.5 s, una vez por visita · js/entrada.js) ═══════════ -->
+  <div class="entrada" id="entrada" aria-hidden="true">
+    <img class="entrada__monograma" src="assets/marca/sm-monograma.png" alt="" />
+    <p class="entrada__titulo">Sierva María</p>
+    <img class="entrada__tiburon" src="assets/deco/tiburon.png" alt="" data-opcional />
+    <button class="entrada__saltar" type="button" tabindex="-1">Entrar</button>
+  </div>
+
+  <!-- Degradados en movimiento detrás de todo (tema.css) -->
+  <div class="fondo-vivo" aria-hidden="true"></div>
+
+  <a class="saltar" href="#catalogo">Saltar al catálogo</a>
+
+  <!-- ═══════════ 1 · ENCABEZADO FIJO ═══════════ -->
+  <header class="encabezado" id="encabezado">
+    <a class="marca" href="#inicio" aria-label="Sierva María, ir al inicio">
+      <!-- Monograma con brillo ("Glow"): las capas las agrega js/logo.js (data-logo = variante) -->
+      <svg class="logo-glow logo-glow--sutil marca__logo" data-logo="encabezado" viewBox="0 0 521 439" aria-hidden="true"></svg>
+      <span class="marca__nombre">Sierva María</span>
+    </a>
+
+    <!-- Interruptor de modo claro / oscuro (js/preferencias.js lo recuerda en el navegador) -->
+    <button class="tema-boton" id="tema-boton" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="tema-boton__luna" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /><g class="tema-boton__sol"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></g></svg>
+      <span class="tema-boton__texto">Modo oscuro</span>
+    </button>
+
+    <!-- Botón hamburguesa: solo visible en celular (ver layout.css) -->
+    <button class="menu-boton" id="menu-boton" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="menu" id="menu" aria-label="Menú principal">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#curaduria">Curaduría</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+      <!-- El enlace lo arma js/contacto.js con el número de js/datos.js -->
+      <a class="boton boton--whatsapp" id="whatsapp-encabezado" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ═══════════ 2 · HERO ═══════════ -->
+    <section class="hero" id="inicio">
+      <!-- Las esquinas de nudo celta las dibuja js/trazos.js -->
+      <!-- Tiburón pequeño en la esquinita (pedido de Maria). Va en assets/deco/tiburon.png;
+           mientras no exista, js/efectos.js quita la imagen (data-opcional). -->
+      <img class="hero__tiburon" src="assets/deco/tiburon.png" alt="" aria-hidden="true" data-opcional />
+
+      <div class="hero__contenido">
+        <svg class="logo-glow hero__monograma" data-logo="hero" viewBox="0 0 521 439" role="img" aria-label="Monograma SM de Sierva María"></svg>
+        <h1 class="titulo hero__titulo">Sierva María</h1>
+        <p class="hero__frase">Tesoros encontrados con nuevas historias por contar</p>
+        <div class="hero__botones">
+          <a class="boton boton--acento" href="#catalogo">Ver el catálogo</a>
+          <a class="boton boton--contorno" href="#nosotros">Nuestra historia</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ DESFILE · "Motion Poster" (marquee continuo · js/desfile.js) ═══════════ -->
+    <section class="desfile" id="desfile" aria-label="Lo nuevo de la semana">
+      <p class="desfile__titulo">Lo nuevo de la semana</p>
+      <div class="desfile__ventana">
+        <div class="desfile__pista" id="desfile-pista"></div>
+      </div>
+    </section>
+
+    <div class="divisor" aria-hidden="true"></div>
+
+    <!-- ═══════════ PIEZAS DESTACADAS · Tunnel Fold (escritorio) / Prism Edge (celular) ═══════════
+         Flujo continuo (js/destacadas.js): no lleva botones, se pausa con el cursor o el dedo encima. -->
+    <section class="seccion destacadas" id="destacadas" aria-labelledby="titulo-destacadas">
+      <header class="seccion__cabeza">
+        <p class="seccion__titulo">Destacadas</p>
+        <h2 class="seccion__subtitulo" id="titulo-destacadas">Piezas destacadas</h2>
+      </header>
+      <!-- Escritorio: túnel 3D -->
+      <div class="tunel" id="tunel" role="region" aria-roledescription="carrusel" aria-label="Piezas destacadas">
+        <div class="tunel__escena" id="tunel-escena"></div>
+      </div>
+      <!-- Celular: slider vertical tras un borde de cristal curvo -->
+      <div class="prisma" id="prisma" role="region" aria-roledescription="carrusel" aria-label="Piezas destacadas">
+        <div class="prisma__ventana">
+          <div class="prisma__pista" id="prisma-pista"></div>
+          <canvas class="prisma__niebla" id="prisma-niebla" aria-hidden="true"></canvas>
+          <div class="prisma__cristal prisma__cristal--sup" aria-hidden="true"></div>
+          <div class="prisma__cristal prisma__cristal--inf" aria-hidden="true"></div>
+        </div>
+      </div>
+      <p class="destacadas__nota">Toca una pieza para verla · el movimiento se pausa al pasar el cursor</p>
+    </section>
+
+    <!-- ═══════════ 3 · CATÁLOGO ═══════════ -->
+    <section class="seccion" id="catalogo" aria-labelledby="titulo-catalogo">
+      <header class="seccion__cabeza">
+        <p class="seccion__titulo">Catálogo</p>
+        <h2 class="seccion__subtitulo" id="titulo-catalogo">Piezas únicas</h2>
+        <p class="seccion__intro revelar">Precios fijos y visibles. Toda la información de cada pieza está aquí. Solo hay una de cada una: cuando se vende, se va.</p>
+      </header>
+
+      <!-- En celular los filtros se pliegan detrás de este botón -->
+      <button class="boton boton--contorno filtros__abrir" type="button" id="filtros-abrir" aria-expanded="false" aria-controls="filtros">Filtros</button>
+
+      <!-- Filtros (js/filtros.js): las casillas de categoría y talla se generan solas desde js/datos.js -->
+      <form class="filtros" id="filtros" role="search" aria-label="Filtrar piezas">
+        <fieldset class="grupo">
+          <legend class="filtro__titulo">Categoría</legend>
+          <div class="casillas" id="filtro-categorias"></div>
+        </fieldset>
+        <fieldset class="grupo">
+          <legend class="filtro__titulo">Talla</legend>
+          <div class="casillas" id="filtro-tallas"></div>
+        </fieldset>
+        <fieldset class="grupo">
+          <legend class="filtro__titulo">Mostrar</legend>
+          <div class="casillas">
+            <label class="casilla"><input type="checkbox" id="filtro-disponibles" /><span class="casilla__caja"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.6l3 3L12.8 4.6" /></svg></span><span class="casilla__texto">Solo disponibles</span></label>
+            <label class="casilla"><input type="checkbox" id="filtro-destacadas" /><span class="casilla__caja"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.6l3 3L12.8 4.6" /></svg></span><span class="casilla__texto">Solo destacadas</span></label>
+          </div>
+        </fieldset>
+
+        <div class="filtros__fila">
+          <label class="filtro filtro--buscar">
+            <span class="filtro__titulo">Buscar</span>
+            <input type="search" id="filtro-buscar" placeholder="Nombre de la pieza" autocomplete="off" />
+          </label>
+          <label class="filtro filtro--precio">
+            <span class="filtro__titulo">Precio máximo <output id="precio-salida"></output></span>
+            <input type="range" id="filtro-precio" min="0" max="0" step="50" />
+          </label>
+          <!-- Orden · control de cristal ("Glass Radio"): el deslizador se mueve solo con CSS -->
+          <fieldset class="vidrio">
+            <legend class="filtro__titulo">Orden</legend>
+            <div class="vidrio__placa">
+              <input type="radio" name="orden" id="orden-recientes" value="recientes" checked />
+              <label for="orden-recientes">Más recientes</label>
+              <input type="radio" name="orden" id="orden-menor" value="precio-asc" />
+              <label for="orden-menor">Precio menor</label>
+              <input type="radio" name="orden" id="orden-mayor" value="precio-desc" />
+              <label for="orden-mayor">Precio mayor</label>
+              <span class="vidrio__deslizador" aria-hidden="true"></span>
+            </div>
+          </fieldset>
+          <button type="button" class="boton boton--texto" id="filtros-limpiar">Limpiar</button>
+        </div>
+      </form>
+
+      <p class="contador" id="contador" aria-live="polite"></p>
+
+      <!-- Aquí js/tarjetas.js pinta las tarjetas -->
+      <div class="cuadricula" id="cuadricula"></div>
+      <p class="sin-resultados" id="sin-resultados" hidden>No hay piezas con esos filtros. Prueba con otros.</p>
+    </section>
+
+    <!-- ═══════════ 4 · CÓMO FUNCIONA (sección verde) ═══════════ -->
+    <section class="seccion seccion--verde" id="como-funciona" aria-labelledby="titulo-como">
+      <header class="seccion__cabeza">
+        <p class="seccion__titulo">Cómo funciona</p>
+        <h2 class="seccion__subtitulo" id="titulo-como">Así de sencillo</h2>
+      </header>
+      <ol class="pasos">
+        <li class="paso revelar">
+          <span class="paso__numero">I</span>
+          <h3 class="titulo">Elige tu pieza</h3>
+          <p>Mira el catálogo: cada pieza tiene su precio fijo, su talla y su historia.</p>
+        </li>
+        <li class="paso revelar">
+          <span class="paso__numero">II</span>
+          <h3 class="titulo">Pídela por WhatsApp</h3>
+          <p>Toca «Pedir por WhatsApp» y el mensaje ya lleva el nombre, la talla y el precio.</p>
+        </li>
+        <li class="paso revelar">
+          <span class="paso__numero">III</span>
+          <h3 class="titulo">Recíbela en casa</h3>
+          <p>Hacemos envíos a toda la República, o recógela en la tienda en Celaya.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ═══════════ 5 · CURADURÍA (carteles de eventos y colecciones) ═══════════ -->
+    <section class="seccion seccion--curaduria" id="curaduria" aria-labelledby="titulo-curaduria">
+      <header class="seccion__cabeza">
+        <p class="seccion__titulo">Curaduría</p>
+        <h2 class="seccion__subtitulo" id="titulo-curaduria">Carteles de la casa</h2>
+      </header>
+      <!-- TEXTOS DE EJEMPLO: el equipo reemplaza todo lo marcado [editar] -->
+      <div class="carteles">
+        <article class="cartel revelar">
+          <p class="cartel__etiqueta">Colección</p>
+          <h3 class="titulo">Lo nuevo de la semana</h3>
+          <p class="cartel__fecha">[editar] Semana del __ al __ de ____</p>
+          <p>[editar] Las piezas que llegaron esta semana: una breve descripción de la selección y de qué la hace especial.</p>
+          <a class="boton boton--contorno" href="#catalogo">Ver las piezas</a>
+        </article>
+        <article class="cartel revelar">
+          <p class="cartel__etiqueta">Evento</p>
+          <h3 class="titulo">El mercado</h3>
+          <p class="cartel__fecha">[editar] Fecha · Horario · Lugar</p>
+          <p>[editar] Qué habrá en el mercado, quiénes participan y cómo llegar.</p>
+          <a class="boton boton--contorno" href="#contacto">Cómo llegar</a>
+        </article>
+      </div>
+    </section>
+
+    <div class="divisor" aria-hidden="true"></div>
+
+    <!-- ═══════════ 6 · NOSOTROS ═══════════ -->
+    <section class="seccion seccion--nosotros" id="nosotros" aria-labelledby="titulo-nosotros">
+      <img class="nosotros__luna ornamento" src="assets/deco/luna-gato.png" alt="" aria-hidden="true" />
+      <header class="seccion__cabeza">
+        <p class="seccion__titulo">Nosotros</p>
+        <h2 class="seccion__subtitulo" id="titulo-nosotros">Hecho para durar</h2>
+      </header>
+      <div class="nosotros__texto">
+        <p class="destacado revelar">No es ropa usada. Es ropa con historia.</p>
+        <p class="revelar">Cada pieza de Sierva María ya tuvo una vida. La encontramos, la elegimos con cuidado y la preparamos para que empiece otra contigo. Así, lo que ya existe sigue existiendo, y lo que te pones cuenta algo.</p>
+        <p class="revelar">Solo hay una de cada una. Cuando se vende, se va.</p>
+        <blockquote class="cita revelar">«Un lugar que te invita y te acoge.»<cite>Allison · Sierva María</cite></blockquote>
+      </div>
+      <ul class="valores revelar" aria-label="Nuestros valores">
+        <li>Vintage</li>
+        <li>Responsable</li>
+        <li>Conciencia</li>
+        <li>Creatividad</li>
+        <li>Conexión</li>
+      </ul>
+      <img class="nosotros__gato ornamento" src="assets/deco/gato.png" alt="" aria-hidden="true" />
+    </section>
+
+    <!-- ═══════════ TESTIMONIOS · "Testimonial Switcher" (js/testimonios.js) ═══════════ -->
+    <section class="seccion testimonios" id="testimonios" aria-labelledby="titulo-testimonios">
+      <header class="seccion__cabeza">
+        <p class="seccion__titulo">Testimonios</p>
+        <h2 class="seccion__subtitulo" id="titulo-testimonios">Voces de la casa</h2>
+      </header>
+      <figure class="testimonios__caja revelar">
+        <blockquote class="testimonios__cita" id="testimonio-cita" aria-live="polite"></blockquote>
+        <figcaption class="testimonios__autora" id="testimonio-autora"></figcaption>
+      </figure>
+      <div class="testimonios__riel" id="testimonios-riel" role="tablist" aria-label="Elegir testimonio"></div>
+    </section>
+  </main>
+
+  <!-- ═══════════ 7 · PIE ═══════════ -->
+  <footer class="pie" id="contacto">
+    <!-- Flores SOLO aquí: lirios en trazo fino que se dibujan (js/trazos.js), en claro y oscuro -->
+    <div class="pie__marca">
+      <img src="assets/marca/sm-monograma.png" alt="" width="70" height="59" />
+      <p class="titulo">Sierva María</p>
+      <p class="pie__lema">Visítanos en tienda</p>
+    </div>
+    <!-- Los datos se rellenan desde CONTACTO en js/datos.js (js/contacto.js) -->
+    <ul class="pie__datos">
+      <li><span>WhatsApp</span><a id="pie-whatsapp" href="#" target="_blank" rel="noopener"></a></li>
+      <li><span>Instagram</span><a id="pie-instagram" href="#" target="_blank" rel="noopener"></a></li>
+      <li><span>Tienda</span><span id="pie-direccion"></span></li>
+      <li><span>Envíos</span><span id="pie-envios"></span></li>
+    </ul>
+    <!-- Accesibilidad: quien necesite menos movimiento lo apaga aquí (js/preferencias.js lo guarda) -->
+    <button class="pie__movimiento" id="movimiento" type="button" aria-pressed="false">Reducir movimiento</button>
+    <p class="pie__creditos">© <span id="anio"></span> Sierva María · Celaya
+      <!-- Orca de NEXO, discreta. Si NEXO quiere enlazar su sitio, cambiar <span> por <a href="…"> -->
+      <span class="pie__nexo" role="img" aria-label="Sitio hecho por NEXO" title="NEXO">
+        <svg viewBox="0 0 2502 2900" aria-hidden="true"><use href="#orca" /></svg>
+      </span>
+    </p>
+  </footer>
+
+  <!-- ═══════════ DETALLE DE PIEZA · "Morph Dialog" (js/dialogo.js) ═══════════
+       La foto sale de la tarjeta y el diálogo crece desde la forma de la tarjeta. -->
+  <dialog class="detalle" id="detalle" aria-labelledby="detalle-nombre">
+    <div class="detalle__marco" id="detalle-marco">
+      <button class="detalle__cerrar" id="detalle-cerrar" type="button" aria-label="Cerrar">×</button>
+      <div class="detalle__contenido">
+        <div class="detalle__foto" id="detalle-foto"></div>
+        <div class="detalle__info" id="detalle-info">
+          <p class="detalle__categoria" id="detalle-categoria"></p>
+          <h3 class="titulo" id="detalle-nombre"></h3>
+          <p class="precio" id="detalle-precio"></p>
+          <dl class="detalle__datos" id="detalle-datos"></dl>
+          <p class="detalle__descripcion" id="detalle-descripcion"></p>
+          <div class="detalle__acciones" id="detalle-acciones"></div>
+          <p class="detalle__nota">Precio fijo. Envíos a toda la República.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Silueta oficial de la orca de NEXO (se usa en el pie con <use href="#orca">) -->
+  <svg class="simbolos" width="0" height="0" aria-hidden="true">
+    <symbol id="orca" viewBox="0 0 2502 2900">
+      <path fill="currentColor" d="M460.493,2617.787c-86.087,-51.948 -385.853,-365.048 -448.792,-791.092c-58.596,-396.648 83.287,-1121.355 876.765,-1376.567c12.673,-4.076 111.084,-36.949 121.474,-113.737c21.804,-161.154 -9.32,-269.104 12.232,-319.908c9.381,-22.114 51.197,-18.367 104.538,-9.578c24.486,4.034 188.365,31.035 289.306,111.925c26.949,21.596 217.612,174.385 247.727,349.491c256.782,82.834 497.919,272.309 642.469,502.4c92.204,146.769 157.496,327.891 186.569,478.852c15.861,82.355 7.202,210.538 1.056,275.74c-16.264,172.548 -95.547,290.483 -195.011,383.458c-53.982,50.46 -114.442,89.067 -185.095,117.931c-66.704,27.251 -142.493,46.248 -230.491,44.161c-141.02,-3.344 -259.945,-22.532 -395.025,-64.122c-92.612,-28.514 -199.121,-63.355 -300.396,-127.607c-4.32,-2.741 -8.633,-5.49 -12.937,-8.249c-28.824,-7.574 -50.842,-33.358 -79.779,-40.628c-31.685,32.086 -125.598,181 -364.962,201.692c-95.343,8.242 -66.875,-48.904 -41.426,-86.745c32.644,-48.539 29.034,-49.822 48.313,-105.228c41.646,-119.685 72.401,-93.841 117.595,-117.772c-6.27,-1.613 -173.627,-98.51 -328.091,16.661c-200.583,149.558 -155.745,372.065 -37.24,480.937c12.184,11.193 79.341,57.513 86.941,65.848c1.878,-2.437 3.751,-4.92 5.617,-7.451c23.077,-31.312 170.248,-230.999 438.616,-198.452c20.242,2.455 214.99,26.073 229.5,112.114c6.76,40.084 -59.816,26.754 -141.372,62.514c-27.939,12.25 -158.569,108.956 -206.178,117.424c-92.552,16.463 24.971,31.578 89.099,64.024c141.53,71.606 118.999,109.333 264.785,173.062c18.997,8.304 40.061,11.501 58.49,21.035c7.706,3.986 61.237,76.53 -84.451,69.427c-64.806,-3.16 -482.626,-23.53 -764.149,-273.857c-2.844,-2.529 -4.709,-5.079 -5.697,-7.704Zm1053.28,-666.696c1.943,0.472 121.442,89.243 262.711,91.618c59.223,0.995 78.995,-3.617 102.801,-19.732c17.796,-12.047 42.219,-27.897 63.327,-66.879c92.821,-171.422 -175.857,-343.974 -381.342,-337.265c-226.108,7.382 -226.097,115.481 -173.988,205.909c37.764,65.534 103.831,120.845 126.491,126.348Z" />
+    </symbol>
+  </svg>
+
+  <!-- Scripts clásicos (no módulos) para que la página funcione abriendo index.html con doble clic.
+       El orden importa: cada archivo usa lo que publicaron los anteriores en window.SIERVA. -->
+  <script src="js/datos.js"></script>        <!-- contenido editable: piezas, contacto, testimonios -->
+  <script src="js/catalogo.js"></script>     <!-- capa de datos y puntos BACKEND -->
+  <script src="js/componentes.js"></script>  <!-- piezas de interfaz compartidas (foto, botones, mini tarjeta) -->
+  <script src="js/filtros.js"></script>
+  <script src="js/tarjetas.js"></script>
+  <script src="js/dialogo.js"></script>
+  <script src="js/desfile.js"></script>
+  <script src="js/destacadas.js"></script>
+  <script src="js/testimonios.js"></script>
+  <script src="js/logo.js"></script>
+  <script src="js/efectos.js"></script>
+  <script src="js/trazos.js"></script>
+  <script src="js/entrada.js"></script>
+  <script src="js/navegacion.js"></script>
+  <script src="js/contacto.js"></script>
+  <script src="js/preferencias.js"></script>
+</body>
+</html>

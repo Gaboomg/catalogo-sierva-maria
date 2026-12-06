@@ -1,0 +1,158 @@
+/* ════════════════════════════════════════════════════════════════
+   tarjetas.css · Contador, cuadrícula y tarjetas en arco del catálogo (js/tarjetas.js)
+   Incluye las piezas que comparten tarjeta y detalle: foto o marco "sin foto",
+   etiquetas "Única"/"Vendida" y el botón Guardar ("Save Slide").
+   ════════════════════════════════════════════════════════════════ */
+.contador { text-align: center; font-size: var(--texto-sm); letter-spacing: 0.18em; text-transform: uppercase; color: var(--texto-suave); margin: 0 0 30px; }
+
+/* ───────── Cuadrícula: todas las tarjetas con la misma altura ───────── */
+.cuadricula {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: clamp(24px, 3vw, 38px);
+  align-items: stretch;
+}
+.sin-resultados { text-align: center; color: var(--texto-suave); padding: 40px 0; }
+
+/* ───────── Tarjeta en arco (vidrio) ───────── */
+.tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px 12px 20px;
+  background: var(--vidrio);
+  border: 1px solid var(--vidrio-borde);
+  border-radius: var(--arco-tarjeta);
+  box-shadow: var(--sombra-suave);
+  -webkit-backdrop-filter: var(--vidrio-filtro);
+  backdrop-filter: var(--vidrio-filtro);
+  cursor: pointer;
+  transition: transform var(--hover), box-shadow var(--hover);
+  /* escalonado al aparecer: js/tarjetas.js pone --i = posición (máx. 8) */
+  animation: tarjeta-entra 700ms var(--curva-suave) calc(var(--i, 0) * 70ms) backwards;
+}
+@keyframes tarjeta-entra { from { opacity: 0; transform: translateY(18px); } }
+.tarjeta:hover { transform: translateY(-6px); box-shadow: var(--sombra); }
+.tarjeta:focus-visible { outline: var(--foco); outline-offset: 4px; }
+
+/* Ventana de foto: misma proporción para todas (4:5) */
+.tarjeta__foto {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--arco-foto);
+  overflow: hidden;
+  background: var(--panel-hundido);
+}
+.tarjeta__foto > .foto,
+.tarjeta__foto > .sin-foto { transition: transform 700ms var(--curva-suave); }
+.tarjeta:hover .tarjeta__foto > .foto,
+.tarjeta:hover .tarjeta__foto > .sin-foto { transform: scale(1.04); } /* zoom muy leve */
+.foto { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Marco decorativo cuando la pieza aún no tiene foto (imagen: null en datos.js) */
+.sin-foto {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 56px 22px 26px;
+  text-align: center;
+  background: radial-gradient(ellipse 70% 60% at 50% 45%, var(--panel), var(--panel-hundido));
+}
+/* la voluta va ARRIBA del nombre, nunca detrás del texto */
+.sin-foto img { width: auto; height: 40%; opacity: 0.6; }
+.sin-foto span { font-family: var(--fuente-titulos); font-size: 34px; line-height: 1.05; color: var(--verde); }
+
+.tarjeta__cuerpo { padding: 16px 8px 0; text-align: center; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.tarjeta__categoria { font-size: var(--texto-2xs); letter-spacing: 0.24em; text-transform: uppercase; color: var(--verde); margin: 0; }
+.tarjeta__nombre { font-family: var(--fuente-titulos); font-size: 34px; line-height: 1.05; color: var(--texto); margin: 2px 0 4px; }
+.tarjeta__datos { display: flex; justify-content: center; align-items: baseline; gap: 14px; margin: 2px 0 16px; }
+.tarjeta__datos .precio { font-size: 19px; transition: color var(--hover), transform var(--hover); }
+.tarjeta:hover .tarjeta__datos .precio { color: var(--acento-oscuro); }
+.tarjeta__talla { font-size: var(--texto-xs); letter-spacing: 0.14em; color: var(--texto-suave); }
+.tarjeta__acciones { margin-top: auto; display: grid; gap: 10px; }
+.tarjeta__acciones .boton { width: 100%; }
+
+/* ───────── "Única" y "Vendida": discretos, grabados, nada de sticker ───────── */
+.unica,
+.vendida { transition: opacity var(--hover), background-color var(--hover), color var(--hover); }
+.unica {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px;
+  border-radius: var(--radio-pildora);
+  background: rgb(var(--panel-rgb) / 0.92);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--dorado-oscuro);
+}
+.unica::before { content: ''; width: 6px; height: 6px; background: var(--dorado); transform: rotate(45deg); }
+
+/* Pieza vendida: se atenúa y no se puede pedir */
+.tarjeta--vendida .tarjeta__foto > *:not(.vendida) { filter: grayscale(0.6) opacity(0.55); }
+.vendida {
+  position: absolute;
+  inset: auto 0 18px 0;
+  z-index: 2;
+  margin: 0 auto;
+  width: max-content;
+  padding: 6px 20px;
+  border-radius: var(--radio-pildora);
+  background: var(--acento);
+  color: var(--panel);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+/* ───────── Botón Guardar ("Save Slide") ─────────
+   Reposo: [♡ GUARDAR] centrados. Guardado: el corazón se desliza al centro (y se rellena)
+   mientras la etiqueta se hace a un lado y sale por la derecha. */
+.guardar {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 40px;
+  border: 1.5px solid rgb(var(--acento-rgb) / 0.45);
+  border-radius: var(--radio-pildora);
+  background: transparent;
+  color: var(--acento);
+  font-family: var(--fuente-datos);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--hover), border-color var(--hover), box-shadow var(--hover), transform var(--hover);
+}
+.guardar:hover { border-color: var(--acento); box-shadow: 0 6px 16px rgb(var(--acento-rgb) / 0.14); transform: translateY(-1px); }
+.guardar:focus-visible { outline: var(--foco); outline-offset: 3px; }
+.guardar__icono,
+.guardar__texto {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  transition: left 560ms var(--curva-vaiven), transform 560ms var(--curva-vaiven), opacity 420ms ease;
+}
+/* reposo: corazón (18 px) + 8 px + "GUARDAR" (~78 px) centrados como grupo */
+.guardar__icono { left: calc(50% - 52px); width: 18px; height: 18px; display: grid; }
+.guardar__texto { left: calc(50% - 26px); white-space: nowrap; }
+.guardar__icono svg { width: 18px; height: 18px; fill: transparent; stroke: var(--acento); stroke-width: 1.8; transition: fill 400ms ease 260ms; }
+.guardar[aria-pressed='true'] { background: rgb(var(--acento-rgb) / 0.07); border-color: var(--acento); }
+.guardar[aria-pressed='true'] .guardar__icono { left: calc(50% - 9px); }
+.guardar[aria-pressed='true'] .guardar__texto { transform: translateX(70px); opacity: 0; }
+.guardar[aria-pressed='true'] .guardar__icono svg { fill: var(--acento); animation: latido 600ms var(--curva-rebote) 420ms; }
+@keyframes latido { 40% { transform: scale(1.22); } 100% { transform: scale(1); } }

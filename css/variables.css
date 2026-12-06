@@ -1,0 +1,121 @@
+/* ════════════════════════════════════════════════════════════════
+   variables.css · Paleta, tipografías, medidas y movimiento
+   Todo valor que se repite vive aquí: cambia un color o una curva en un solo lugar
+   y se actualiza en toda la página (y en los dos modos, claro y oscuro).
+   Regla de color 60-30-10:
+     60 % crema  → fondos generales
+     30 % verde  → sección "Cómo funciona", pie, botones secundarios
+     10 % carmín + dorado → precios, botón principal, filetes y trazos
+   ════════════════════════════════════════════════════════════════ */
+:root {
+  /* ───── Modo claro (por defecto) ───── */
+  --fondo: #F2EDE3;
+  --panel-hundido: #E8DFCF;   /* fondo del marco cuando una pieza no tiene foto */
+  --panel: #F8F4EC;
+  --verde: #4A6741;
+  --verde-oscuro: #34492E;
+  --verde-claro: #6E8A5E;
+  --acento: #C1272D;
+  --acento-oscuro: #9E1F24;
+  --dorado: #C9A227;
+  --dorado-oscuro: #8C6D1A;
+  --texto: #1A1A1A;         /* texto principal */
+  --texto-suave: #4A443D;   /* texto secundario */
+  --acento-suave: #E8AFAF;
+  --texto-claro: #F2EDE3;    /* texto sobre fondos verdes u oscuros: igual en ambos modos */
+
+  /* Canales RGB para transparencias: rgb(var(--dorado-rgb) / 0.4).
+     Los que cambian con el modo oscuro se vuelven a declarar abajo; el resto es fijo a propósito. */
+  --dorado-rgb: 201 162 39;
+  --acento-rgb: 193 39 45;
+  --panel-rgb: 248 244 236;
+  --texto-claro-rgb: 242 237 227;
+  --verde-rgb: 74 103 65;          /* fijo: bordes verdes y la sección verde translúcida */
+  --sombra-rgb: 52 73 46;          /* fijo: las sombras son verde muy oscuro, nunca negras */
+  --negro-suave-rgb: 26 26 26;
+  --dorado-oscuro-rgb: 140 109 26; /* fijo: relieves del cristal y del título de la entrada */
+  --dorado-claro-rgb: 233 207 122; /* destello de los ornamentos y del logo */
+  --mostaza-rgb: 227 181 5;        /* franjas espectrales del prisma */
+  --espectro-rosa-rgb: 232 90 122;
+  --espectro-azul-rgb: 70 170 255;
+
+  /* Brillo del logo (stops del SVG en js/logo.js) */
+  --logo-luz-tenue: #fff6d8;
+  --logo-luz-dorada: #f6dfa0;
+  --logo-luz-blanca: #ffffff;
+  --logo-tinte: rgb(var(--espectro-rosa-rgb));
+
+  /* Vidrio: cajas y tarjetas translúcidas que dejan ver el fondo en movimiento */
+  --vidrio: rgb(var(--panel-rgb) / 0.58);
+  --vidrio-borde: rgb(var(--dorado-rgb) / 0.38);
+  --vidrio-filtro: blur(12px) saturate(1.15);
+  --velo-dialogo: rgba(26, 30, 22, 0.55);
+
+  /* Degradados del fondo en movimiento (tema.css) */
+  --degradado-a: rgb(var(--dorado-rgb) / 0.2);
+  --degradado-b: rgba(110, 138, 94, 0.16);
+  --degradado-c: rgba(226, 176, 128, 0.22);
+
+  /* ───── Tipografías ─────
+     Pirata One (gótica) SOLO en títulos grandes · Cinzel en datos, precios, etiquetas y citas */
+  --fuente-titulos: 'Pirata One', 'Old English Text MT', serif;
+  --fuente-datos: 'Cinzel', 'Times New Roman', serif;
+  --texto-2xs: 11px;  /* etiquetas en versalitas */
+  --texto-xs: 12px;
+  --texto-sm: 13px;
+  --texto-md: 14px;
+
+  /* ───── Formas: nada recto ni cuadrado ───── */
+  --radio-pildora: 999px;
+  /* Radios horizontales en % (suman 100 %): si se pasan, el navegador aplana todo el arco */
+  --arco-tarjeta: 50% 50% 32px 32px / 160px 160px 32px 32px;
+  --arco-foto: 50% 50% 18px 18px / 140px 140px 18px 18px;
+  --arco-mini: 50% 50% 24px 24px / 120px 120px 24px 24px;
+
+  /* ───── Medidas ───── */
+  --ancho-max: 1200px;
+  --alto-encabezado: 76px;
+  --margen-lateral: clamp(16px, 4vw, 48px);
+  --sombra: 0 18px 40px rgb(var(--sombra-rgb) / 0.14);
+  --sombra-suave: 0 8px 22px rgb(var(--sombra-rgb) / 0.1);
+  --foco: 2px solid var(--dorado);
+
+  /* ───── Movimiento: lento y elegante ───── */
+  --curva-suave: cubic-bezier(0.22, 1, 0.36, 1);
+  --curva-tinta: cubic-bezier(0.45, 0.05, 0.35, 1);
+  --curva-trazo: cubic-bezier(0.45, 0.05, 0.3, 1);
+  --curva-vaiven: cubic-bezier(0.65, 0, 0.35, 1);
+  --curva-rebote: cubic-bezier(0.34, 1.5, 0.64, 1);
+  --transicion: 420ms var(--curva-suave);
+  --hover: 380ms var(--curva-suave); /* hovers: 0.3–0.5 s, suaves */
+  /* Máscara de "tinta": avanza de izquierda a derecha como pluma fuente (títulos y entrada) */
+  --mascara-tinta: linear-gradient(100deg, #000 40%, rgba(0, 0, 0, 0.55) 47%, transparent 55%);
+}
+
+/* ───── Modo oscuro: paleta PROPIA (no es una inversión) y sin rosa: los acentos son dorados ───── */
+html[data-tema='oscuro'] {
+  color-scheme: dark;
+  --fondo: #0E1A12;          /* fondo */
+  --panel: #1C2B21;    /* paneles */
+  --panel-hundido: #15231A;
+  --texto: #F2EDE3;         /* texto */
+  --texto-suave: #9DB09A;   /* texto secundario */
+  --acento: #C9A227;         /* precios y acentos */
+  --acento-oscuro: #A8861C;
+  --acento-suave: #C9A227;
+  --verde: var(--verde-claro);
+  --verde-oscuro: #9DB09A;
+  --dorado-oscuro: #C9A227;
+  --acento-rgb: var(--dorado-rgb);
+  --panel-rgb: 28 43 33;
+  --boton-verde: #34492E;        /* WhatsApp: verde sobrio que no se pierde en el fondo oscuro */
+  --boton-verde-hover: #4A6741;
+  --logo-tinte: var(--dorado);
+  --sombra: 0 18px 40px rgba(0, 0, 0, 0.35);
+  --sombra-suave: 0 8px 22px rgba(0, 0, 0, 0.28);
+  --vidrio: rgb(var(--panel-rgb) / 0.55);
+  --vidrio-borde: rgb(var(--dorado-rgb) / 0.3);
+  --degradado-a: rgba(44, 72, 52, 0.55);   /* verde oscuro … */
+  --degradado-b: rgba(30, 52, 38, 0.6);
+  --degradado-c: rgb(var(--dorado-rgb) / 0.1); /* … a dorado tenue */
+}

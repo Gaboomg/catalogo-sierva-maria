@@ -1,0 +1,75 @@
+/* ════════════════════════════════════════════════════════════════
+   entrada.css · Pantalla de entrada (≈2.6 s, una vez por visita · js/entrada.js)
+   Fondo crema → monograma con fundido → "Sierva María" se escribe en dorado → fundido de salida.
+   ════════════════════════════════════════════════════════════════ */
+.entrada {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 4px;
+  background: radial-gradient(ellipse 60% 55% at 50% 45%, var(--panel), var(--fondo));
+  transition: opacity 800ms var(--curva-suave), visibility 800ms;
+}
+.sin-entrada .entrada { display: none; }
+html.con-entrada:not(.entrada-terminada) body { overflow: hidden; } /* sin scroll mientras está la entrada */
+.entrada--saliendo { opacity: 0; visibility: hidden; }
+
+.entrada__monograma { width: clamp(110px, 15vw, 160px); height: auto; opacity: 0; }
+.entrada__titulo {
+  margin: 0;
+  padding: 0 0.35em;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(72px, 11vw, 132px);
+  line-height: 1.1;
+  color: var(--dorado);
+  text-shadow: 0 1px 0 rgb(var(--dorado-oscuro-rgb) / 0.25);
+  /* misma tinta que los títulos (efectos.css); aquí sin depender de html.js */
+  -webkit-mask-image: var(--mascara-tinta);
+  mask-image: var(--mascara-tinta);
+  -webkit-mask-size: 260% 100%;
+  mask-size: 260% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+}
+/* entrada.js agrega .entrada--lista cuando las fuentes ya cargaron (así no se escribe con la fuente de respaldo) */
+.entrada--lista .entrada__monograma { animation: entrada-monograma 1000ms var(--curva-suave) 100ms forwards; }
+.entrada--lista .entrada__titulo { animation: tinta 1500ms var(--curva-tinta) 650ms forwards; }
+@keyframes entrada-monograma {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Tiburón pequeño nadando en la esquinita (si existe assets/deco/tiburon.png; la animación "nada" está en decoracion.css) */
+.entrada__tiburon {
+  position: absolute;
+  left: clamp(24px, 8vw, 120px);
+  bottom: clamp(40px, 12vh, 120px);
+  width: clamp(54px, 6vw, 80px);
+  height: auto;
+  opacity: 0.9;
+  animation: nada 6s ease-in-out infinite;
+}
+
+.entrada__saltar {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 18px;
+  border: 0;
+  background: none;
+  font-family: var(--fuente-datos);
+  font-size: var(--texto-2xs);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+  cursor: pointer;
+  opacity: 0;
+  animation: aparecer-entrar 600ms ease 900ms forwards;
+}
+@keyframes aparecer-entrar { to { opacity: 0.8; } }
